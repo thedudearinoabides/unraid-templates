@@ -249,7 +249,7 @@ def render(app):
         "  <Network>bridge</Network>",
         "  <Shell>sh</Shell>",
         "  <Privileged>false</Privileged>",
-        f"  <Support>{gh}/issues</Support>",
+        f"  <Support>https://forums.unraid.net/topic/201535-support-thedudearinoabides-hardened-plex-radarr-sonarr-sabnzbd-tautulli-seerr-and-unifi-network/</Support>",
         f"  <Project>{e(app['project'])}</Project>",
         f"  <ReadMe>{gh}#readme</ReadMe>",
         f"  <Overview>{e(app['overview'] + COMMON_TAIL)}</Overview>",

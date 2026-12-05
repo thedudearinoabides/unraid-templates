@@ -16,6 +16,9 @@ hardened, multi-arch images, published to GHCR and signed with Sigstore cosign:
 Each image's README is the reference for its ports, volumes, variables and
 how to verify the signature. These templates follow it.
 
+Support thread on the Unraid forums:
+[\[Support\] thedudearinoabides](https://forums.unraid.net/topic/201535-support-thedudearinoabides-hardened-plex-radarr-sonarr-sabnzbd-tautulli-seerr-and-unifi-network/).
+
 ## What the templates set
 
 Every template puts the hardening flags in **Extra Parameters**:
