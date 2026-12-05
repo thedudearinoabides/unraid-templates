@@ -64,6 +64,31 @@ Network use `tini` as PID 1 already.
   the database container's name. See the
   [image README](https://github.com/thedudearinoabides/unifi-network#run).
 
+## Tested on Unraid
+
+On Unraid 7.4.1 (December 2026) every template was run through Unraid's own
+template-to-command code and then used to recreate a live container in
+place of its earlier template: the same data, a custom macvlan network
+with a fixed IP, and site extras such as the NVIDIA runtime and a DVB
+tuner added in Extra Parameters. For each app:
+
+- the container became healthy within about 12 seconds and ran as 99:100
+  with a read-only root filesystem, all capabilities dropped,
+  `no-new-privileges` and a `/tmp` tmpfs (Seerr also with `--init`);
+- the apps still reached each other (Seerr to Plex, Radarr and Sonarr;
+  Radarr and Sonarr to SABnzbd; Tautulli to Plex) and the reverse proxy in
+  front of them;
+- Radarr's and Sonarr's own health checks, root folders and download client
+  tests were the same before and after;
+- Plex moved from 911:911 to 99:100 with a `chown -R 99:100` of its appdata
+  (29 GB, about 227,000 files, 6 seconds) and stayed claimed, with its
+  libraries, GPU and tuner;
+- UniFi Network kept its existing `system.properties` database settings and
+  all ten devices kept informing.
+
+Unraid adds `--pids-limit 2048` unless Extra Parameters sets one. That is
+plenty: the busiest image, UniFi Network, uses about 330.
+
 ## Icons
 
 Icons are the upstream projects' own images, linked from their repositories:

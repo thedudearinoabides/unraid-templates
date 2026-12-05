@@ -137,7 +137,7 @@ APPS = [
             "Port 8080 is also UniFi's inform port; change one host port if you run both. "
         ),
         configs=[
-            port("WebUI", 8080, 8080, desc="SABnzbd web UI."),
+            port("WebUI", 8080, 8080, desc="SABnzbd web UI. An existing sabnzbd.ini keeps its own port: if yours is not 8080, set the container port (and the WebUI link) to match."),
             path("Config", "/config", f"{APPDATA}/sabnzbd-hardened",
                  desc="sabnzbd.ini, queue and logs. Must be writable by 99:100."),
             path("Downloads", "/downloads", "/mnt/user/data/usenet/complete/",

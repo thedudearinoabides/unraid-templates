@@ -16,7 +16,7 @@
   <Icon>https://raw.githubusercontent.com/sabnzbd/sabnzbd/develop/interfaces/Config/templates/staticcfg/ico/apple-touch-icon-180x180-precomposed.png</Icon>
   <ExtraParams>--user 99:100 --read-only --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp</ExtraParams>
   <PostArgs/>
-  <Config Name="WebUI" Target="8080" Default="8080" Mode="tcp" Description="SABnzbd web UI." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="WebUI" Target="8080" Default="8080" Mode="tcp" Description="SABnzbd web UI. An existing sabnzbd.ini keeps its own port: if yours is not 8080, set the container port (and the WebUI link) to match." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
   <Config Name="Config" Target="/config" Default="/mnt/user/appdata/sabnzbd-hardened" Mode="rw" Description="sabnzbd.ini, queue and logs. Must be writable by 99:100." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/sabnzbd-hardened</Config>
   <Config Name="Downloads" Target="/downloads" Default="/mnt/user/data/usenet/complete/" Mode="rw" Description="Completed downloads. Must be writable by 99:100." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/data/usenet/complete/</Config>
   <Config Name="Incomplete Downloads" Target="/incomplete-downloads" Default="/mnt/user/data/usenet/incomplete/" Mode="rw" Description="Downloads in progress. Must be writable by 99:100." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/data/usenet/incomplete/</Config>
