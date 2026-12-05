@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>Hardened, minimal builds of popular self-hosted apps: Plex, Radarr, Sonarr, SABnzbd, Tautulli, Seerr and the UniFi Network application. Every image runs as a non-root user (nobody:users, 99:100, on Unraid) with a read-only root filesystem, all Linux capabilities dropped and no-new-privileges. Each is built from the official upstream release on native amd64 and arm64 runners, scanned with Trivy (a fixable MEDIUM or higher finding outside the upstream app's own files blocks the release), published with an SBOM and a vulnerability attestation, and signed with Sigstore cosign. Independent builds, not affiliated with or supported by the upstream projects.</Profile>
+  <Icon>https://github.com/thedudearinoabides.png</Icon>
+  <WebPage>https://github.com/thedudearinoabides/unraid-templates</WebPage>
+  <Forum>https://github.com/thedudearinoabides/unraid-templates/issues</Forum>
+</CommunityApplications>

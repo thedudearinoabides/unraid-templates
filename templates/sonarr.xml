@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>sonarr-hardened</Name>
+  <Repository>ghcr.io/thedudearinoabides/sonarr:latest</Repository>
+  <Registry>https://github.com/thedudearinoabides/sonarr/pkgs/container/sonarr</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/thedudearinoabides/sonarr/issues</Support>
+  <Project>https://sonarr.tv/</Project>
+  <ReadMe>https://github.com/thedudearinoabides/sonarr#readme</ReadMe>
+  <Overview>Sonarr, hardened and minimal: a multi-arch Alpine image of Sonarr's official release with only the libraries it needs (ICU, SQLite, CA certificates, tzdata, the C++ runtime). To move from another Sonarr image, point Config at the same folder (it holds config.xml and sonarr.db). Runs as nobody:users (99:100) with a read-only root filesystem, all Linux capabilities dropped and no-new-privileges; these flags are in Extra Parameters, so keep them there. Appdata must be owned by 99:100 (Unraid creates new appdata folders that way; for data from another image run: chown -R 99:100 on the folder). PUID and PGID are not used. Updates come only as new images, the app's own updater is off. Images are signed with Sigstore cosign, see the image README for how to verify. Unraid's Tailscale integration replaces the entrypoint and adds capabilities, so leave it off. Independent build, not affiliated with or supported by the upstream project.</Overview>
+  <Category>Downloaders: MediaApp:Video</Category>
+  <WebUI>http://[IP]:[PORT:8989]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/thedudearinoabides/unraid-templates/main/templates/sonarr.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/Sonarr/Sonarr/develop/Logo/256.png</Icon>
+  <ExtraParams>--user 99:100 --read-only --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp</ExtraParams>
+  <PostArgs/>
+  <Config Name="WebUI" Target="8989" Default="8989" Mode="tcp" Description="Sonarr web UI." Type="Port" Display="always" Required="true" Mask="false">8989</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/sonarr-hardened" Mode="rw" Description="config.xml and sonarr.db. Must be writable by 99:100." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/sonarr-hardened</Config>
+  <Config Name="Data" Target="/data" Default="/mnt/user/data/" Mode="rw" Description="Media and downloads under one root (hard links work within it)." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/data/</Config>
+  <Config Name="Downloads" Target="/downloads" Default="" Mode="rw" Description="Optional separate downloads folder. Leave empty to skip." Type="Path" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Shows" Target="/shows" Default="" Mode="rw" Description="Optional separate TV library. Leave empty to skip." Type="Path" Display="always" Required="false" Mask="false"></Config>
+</Container>
